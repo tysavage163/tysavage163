@@ -36,80 +36,45 @@ I enjoy building practical digital products, exploring new technologies, and tak
 
 ## Selected projects
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-
 ### ⚡ Savage Tech
 A WhatsApp automation project with a modular command ecosystem, session pairing, and supporting services.
 
 [Source code](https://github.com/tysavage163/Savage-Tech)
-
-    </td>
-    <td width="50%" valign="top">
 
 ### 📡 PulseGuard
 An uptime-monitoring project focused on tracking service availability and helping users monitor their endpoints.
 
 [Open project](https://pulseguard-y8mx.onrender.com/)
 
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-
 ### 🎧 Savplay
 A media-focused project exploring audio/video discovery, resolution, and playback workflows.
 
 [Open project](https://web-production-069ace30.up.railway.app/)
-
-    </td>
-    <td width="50%" valign="top">
 
 ### 🧩 Savage API
 An API project built to connect services and expose reusable functionality to applications.
 
 [Open API](https://spencer-official.vercel.app/)
 
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-
 ### 🗂️ SavExtract
 A data-extraction project focused on turning source content into structured, usable output.
 
 [Open project](https://savextract.onrender.com/)
-
-    </td>
-    <td width="50%" valign="top">
 
 ### 🌐 SavProxies
 A proxy and request-routing project within the wider Savage Tech ecosystem.
 
 [Open service](https://savproxies5087.onrender.com/)
 
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-
 ### 🎵 Spotify API
 An independent music metadata API and developer console for discovering tracks, artists, albums and playlists.
 
 [Open the live app](https://spotify-api-jmf1.onrender.com) · [API documentation](https://spotify-api-jmf1.onrender.com/docs)
 
-    </td>
-    <td width="50%" valign="top">
-
 ### 🧪 More experiments
 A growing collection of prototypes and tools exploring web applications, automation, infrastructure and APIs.
 
 [Explore my GitHub](https://github.com/tysavage163)
-
-    </td>
-  </tr>
-</table>
 
 ## Tools & technologies
 
