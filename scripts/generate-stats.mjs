@@ -17,10 +17,6 @@ const query = `
           }
         }
       }
-      contributionsCollection {
-        totalCommitContributions
-        contributionCalendar { totalContributions }
-      }
     }
   }
 `;
@@ -61,12 +57,11 @@ for (const repo of repos) {
   }
 }
 
-const languages = [...languageTotals.entries()]
+const allLanguages = [...languageTotals.entries()]
   .map(([name, value]) => ({ name, ...value }))
-  .sort((a, b) => b.size - a.size)
-  .slice(0, 6);
-
-const totalLanguageBytes = languages.reduce((sum, language) => sum + language.size, 0) || 1;
+  .sort((a, b) => b.size - a.size);
+const languages = allLanguages.slice(0, 6);
+const totalLanguageBytes = allLanguages.reduce((sum, language) => sum + language.size, 0) || 1;
 const esc = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
 const number = value => Number(value || 0).toLocaleString("en-US");
 
@@ -75,7 +70,7 @@ function overviewSvg() {
     { label: "PUBLIC REPOSITORIES", value: number(user.repositories.totalCount), accent: "#A78BFA" },
     { label: "TOTAL STARS", value: number(stars), accent: "#22D3EE" },
     { label: "FOLLOWERS", value: number(user.followers.totalCount), accent: "#C4B5FD" },
-    { label: "COMMITS THIS YEAR", value: number(user.contributionsCollection.totalCommitContributions), accent: "#67E8F9" }
+    { label: "REPOSITORY FORKS", value: number(forks), accent: "#67E8F9" }
   ];
   const cards = stats.map((stat, index) => {
     const x = 24 + index * 184;
@@ -90,7 +85,7 @@ function overviewSvg() {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="190" viewBox="0 0 760 190" role="img" aria-labelledby="title desc">
   <title id="title">GitHub overview for Spencer</title>
-  <desc id="desc">Live repository, star, follower and yearly commit statistics.</desc>
+  <desc id="desc">Public repository, star, follower and fork statistics.</desc>
   <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0B1020"/><stop offset="1" stop-color="#17132D"/></linearGradient><linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8B5CF6"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs>
   <rect width="760" height="190" rx="20" fill="url(#bg)" stroke="#34305A"/>
   <path d="M24 24H736" stroke="url(#line)" stroke-width="2" stroke-linecap="round"/>
@@ -127,10 +122,9 @@ function languagesSvg() {
   </svg>`;
 }
 
-await import("node:fs/promises").then(async fs => {
-  await fs.mkdir("assets", { recursive: true });
-  await fs.writeFile("assets/github-overview.svg", overviewSvg() + "\n");
-  await fs.writeFile("assets/top-languages.svg", languagesSvg() + "\n");
-});
+const fs = await import("node:fs/promises");
+await fs.mkdir("assets", { recursive: true });
+await fs.writeFile("assets/github-overview.svg", overviewSvg() + "\n");
+await fs.writeFile("assets/top-languages.svg", languagesSvg() + "\n");
 
 console.log("Generated assets/github-overview.svg and assets/top-languages.svg");
