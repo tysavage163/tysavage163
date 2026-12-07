@@ -50,7 +50,7 @@ A JavaScript WebSocket library for building WhatsApp multi-device applications. 
 [GitHub repository](https://github.com/tysavage163/savage-baileys) · [npm package](https://www.npmjs.com/package/savage-baileys)
 
 ### 🔘 Savage Buttons
-A small, transparent helper package made specifically for Savage Baileys. It builds WhatsApp native-flow interactive messages and provides ready-to-use **URL, reply, copy, call, and list buttons** through Savage Baileys' `sendMessage` API. It keeps the implementation readable and does not rely on a vendor backend or telemetry.
+A native-flow interactive message toolkit built specifically for Savage Baileys. It provides **URL, quick-reply, copy, call, and selectable-list buttons**, plus message options for image headers, titles, subtitles, quoted messages, and WhatsApp context information. It supports CommonJS and ES module imports and uses Savage Baileys for message generation, media preparation, and socket relay.
 
 [GitHub repository](https://github.com/tysavage163/savage-buttons) · [npm package](https://www.npmjs.com/package/savage-buttons)
 
