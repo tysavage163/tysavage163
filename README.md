@@ -94,13 +94,14 @@ A growing collection of prototypes and tools exploring web applications, automat
 ## GitHub overview
 
 <div align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=tysavage163&show_icons=true&hide_border=true&bg_color=0D1117&title_color=A78BFA&icon_color=22D3EE&text_color=CBD5E1&rank_icon=github" alt="GitHub statistics" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=tysavage163&layout=compact&hide_border=true&bg_color=0D1117&title_color=A78BFA&text_color=CBD5E1" alt="Most used languages" />
+
+<img src="assets/github-overview.svg" width="100%" alt="GitHub overview statistics for Spencer" />
+
+<img src="assets/top-languages.svg" width="100%" alt="Most used programming languages across Spencer's public repositories" />
+
 </div>
 
-<div align="center">
-  <img src="https://streak-stats.demolab.com?user=tysavage163&hide_border=true&background=0D1117&ring=A78BFA&fire=22D3EE&currStreakLabel=A78BFA&sideLabels=CBD5E1&dates=94A3B8" alt="GitHub contribution streak" />
-</div>
+<sub>Statistics are generated from GitHub data and refreshed automatically every day.</sub>
 
 ## Contact
 
