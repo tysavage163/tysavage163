@@ -42,6 +42,9 @@ A WhatsApp automation project with a modular command ecosystem, session pairing,
 [Source code](https://github.com/tysavage163/Savage-Tech)
 
 ### 📦 Savage Baileys
+
+<div align="center"><a href="https://github.com/tysavage163/savage-baileys"><img src="https://raw.githubusercontent.com/tysavage163/savage-baileys/main/assets/logo.jpg" width="180" alt="Savage Baileys official project logo" /></a></div>
+
 A WebSocket-based JavaScript library for interacting with the WhatsApp Web API, with multi-device authentication, session management, messaging, group tools, and more.
 
 [GitHub repository](https://github.com/tysavage163/savage-baileys) · [npm package](https://www.npmjs.com/package/savage-baileys)
