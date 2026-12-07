@@ -20,11 +20,12 @@
 
 I'm **Spencer**, also known as **Spencer Official** — a self-taught developer based in **Kenya 🇰🇪**.
 
-I enjoy building practical digital products, exploring new technologies, and taking ideas from a rough concept to a working application. My projects span automation, APIs, web applications, media tools, and developer infrastructure.
+I enjoy building practical digital products, exploring new technologies, and taking ideas from a rough concept to a working application. My projects span automation, APIs, web applications, music discovery, media tools, and developer infrastructure.
 
 - **Building under:** Savage Tech
 - **Interests:** backend development, automation, APIs, web experiences, and product engineering
 - **Mindset:** learn by building, test ideas, improve continuously
+- **Current focus:** reliable APIs, polished product interfaces, and practical developer tools
 
 ## Selected projects
 
@@ -80,6 +81,24 @@ A data-extraction project focused on turning source content into structured, usa
 A proxy and request-routing project within the wider Savage Tech ecosystem.
 
 [Open service](https://savproxies5087.onrender.com/)
+
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+
+### 🎵 Spotify API
+An independent music metadata API and developer console for discovering tracks, artists, albums and playlists.
+
+[Open the live app](https://spotify-api-jmf1.onrender.com) · [API documentation](https://spotify-api-jmf1.onrender.com/docs)
+
+    </td>
+    <td width="50%" valign="top">
+
+### 🧪 More experiments
+A growing collection of prototypes and tools exploring web applications, automation, infrastructure and APIs.
+
+[Explore my GitHub](https://github.com/tysavage163)
 
     </td>
   </tr>
