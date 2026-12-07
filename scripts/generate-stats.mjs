@@ -6,15 +6,12 @@ if (!token) throw new Error("GITHUB_TOKEN is missing.");
 const query = `
   query($login: String!) {
     user(login: $login) {
-      followers { totalCount }
       repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
         totalCount
         nodes {
           stargazerCount
           forkCount
-          languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
-            edges { size node { name color } }
-          }
+          primaryLanguage { name color }
         }
       }
     }
@@ -49,19 +46,18 @@ const forks = repos.reduce((sum, repo) => sum + repo.forkCount, 0);
 const languageTotals = new Map();
 
 for (const repo of repos) {
-  for (const edge of repo.languages.edges) {
-    const current = languageTotals.get(edge.node.name) || { size: 0, color: edge.node.color || "#8B5CF6" };
-    current.size += edge.size;
-    if (!current.color && edge.node.color) current.color = edge.node.color;
-    languageTotals.set(edge.node.name, current);
-  }
+  if (!repo.primaryLanguage) continue;
+  const { name, color } = repo.primaryLanguage;
+  const current = languageTotals.get(name) || { count: 0, color: color || "#8B5CF6" };
+  current.count += 1;
+  languageTotals.set(name, current);
 }
 
-const allLanguages = [...languageTotals.entries()]
+const languages = [...languageTotals.entries()]
   .map(([name, value]) => ({ name, ...value }))
-  .sort((a, b) => b.size - a.size);
-const languages = allLanguages.slice(0, 6);
-const totalLanguageBytes = allLanguages.reduce((sum, language) => sum + language.size, 0) || 1;
+  .sort((a, b) => b.count - a.count)
+  .slice(0, 6);
+const totalLanguages = [...languageTotals.values()].reduce((sum, language) => sum + language.count, 0) || 1;
 const esc = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
 const number = value => Number(value || 0).toLocaleString("en-US");
 
@@ -69,8 +65,8 @@ function overviewSvg() {
   const stats = [
     { label: "PUBLIC REPOSITORIES", value: number(user.repositories.totalCount), accent: "#A78BFA" },
     { label: "TOTAL STARS", value: number(stars), accent: "#22D3EE" },
-    { label: "FOLLOWERS", value: number(user.followers.totalCount), accent: "#C4B5FD" },
-    { label: "REPOSITORY FORKS", value: number(forks), accent: "#67E8F9" }
+    { label: "TOTAL FORKS", value: number(forks), accent: "#C4B5FD" },
+    { label: "LANGUAGES", value: number(languageTotals.size), accent: "#67E8F9" }
   ];
   const cards = stats.map((stat, index) => {
     const x = 24 + index * 184;
@@ -85,7 +81,7 @@ function overviewSvg() {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="190" viewBox="0 0 760 190" role="img" aria-labelledby="title desc">
   <title id="title">GitHub overview for Spencer</title>
-  <desc id="desc">Public repository, star, follower and fork statistics.</desc>
+  <desc id="desc">Public repository, star, fork and primary language statistics.</desc>
   <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0B1020"/><stop offset="1" stop-color="#17132D"/></linearGradient><linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8B5CF6"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs>
   <rect width="760" height="190" rx="20" fill="url(#bg)" stroke="#34305A"/>
   <path d="M24 24H736" stroke="url(#line)" stroke-width="2" stroke-linecap="round"/>
@@ -97,10 +93,10 @@ function overviewSvg() {
 
 function languagesSvg() {
   const width = 760;
-  const rows = languages.length ? languages : [{ name: "No language data yet", size: 1, color: "#8B5CF6" }];
+  const rows = languages.length ? languages : [{ name: "No language data yet", count: 1, color: "#8B5CF6" }];
   const bars = rows.map((language, index) => {
     const y = 70 + index * 25;
-    const pct = language.size / totalLanguageBytes * 100;
+    const pct = language.count / totalLanguages * 100;
     const barWidth = Math.max(4, pct / 100 * 390);
     return `
       <text x="26" y="${y + 4}" fill="#E6E9F8" font-size="11">${esc(language.name)}</text>
@@ -110,15 +106,15 @@ function languagesSvg() {
   }).join("");
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="232" viewBox="0 0 760 232" role="img" aria-labelledby="title desc">
-  <title id="title">Most used programming languages</title>
-  <desc id="desc">Language usage aggregated from Spencer's owned public repositories.</desc>
+  <title id="title">Primary languages across public repositories</title>
+  <desc id="desc">Share of owned public repositories by their primary programming language.</desc>
   <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0B1020"/><stop offset="1" stop-color="#17132D"/></linearGradient><linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8B5CF6"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs>
   <rect width="760" height="232" rx="20" fill="url(#bg)" stroke="#34305A"/>
   <path d="M24 24H736" stroke="url(#line)" stroke-width="2" stroke-linecap="round"/>
-  <text x="24" y="49" fill="#F3F4FF" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">MOST USED LANGUAGES</text>
-  <text x="736" y="49" text-anchor="end" fill="#A9B1C9" font-family="Segoe UI,Arial,sans-serif" font-size="10">OWNED PUBLIC REPOSITORIES</text>
+  <text x="24" y="49" fill="#F3F4FF" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">PRIMARY LANGUAGES</text>
+  <text x="736" y="49" text-anchor="end" fill="#A9B1C9" font-family="Segoe UI,Arial,sans-serif" font-size="10">BY PUBLIC REPOSITORY COUNT</text>
   <g font-family="Segoe UI,Arial,sans-serif">${bars}</g>
-  <text x="24" y="218" fill="#717B98" font-family="Segoe UI,Arial,sans-serif" font-size="9">Generated automatically from GitHub repository language data</text>
+  <text x="24" y="218" fill="#717B98" font-family="Segoe UI,Arial,sans-serif" font-size="9">Generated automatically from GitHub repository metadata</text>
   </svg>`;
 }
 
