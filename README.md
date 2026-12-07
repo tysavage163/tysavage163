@@ -41,6 +41,16 @@ A WhatsApp automation project with a modular command ecosystem, session pairing,
 
 [Source code](https://github.com/tysavage163/Savage-Tech)
 
+### 📦 Savage Baileys
+A WebSocket-based JavaScript library for interacting with the WhatsApp Web API, with multi-device authentication, session management, messaging, group tools, and more.
+
+[GitHub repository](https://github.com/tysavage163/savage-baileys) · [npm package](https://www.npmjs.com/package/savage-baileys)
+
+### 🔘 Savage Buttons
+A lightweight interactive-buttons helper built for Savage Baileys. It supports URL, reply, copy, call, and list buttons using the library's public messaging API.
+
+[GitHub repository](https://github.com/tysavage163/savage-buttons) · [npm package](https://www.npmjs.com/package/savage-buttons)
+
 ### 📡 PulseGuard
 An uptime-monitoring project focused on tracking service availability and helping users monitor their endpoints.
 
