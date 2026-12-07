@@ -1,6 +1,11 @@
 name: Refresh profile statistics
 
 on:
+  push:
+    branches: ["main"]
+    paths:
+      - "scripts/generate-stats.mjs"
+      - ".github/workflows/stats.yml"
   schedule:
     - cron: "17 0 * * *"
   workflow_dispatch:
