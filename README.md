@@ -5,6 +5,7 @@
 <img src="assets/profile-banner.svg" width="100%" alt="Spencer — software developer from Kenya" />
 
 <p>
+  <a href="https://tysavage163.github.io/tysavage163/"><img src="https://img.shields.io/badge/Portfolio-Visit%20website-8B5CF6?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio website" /></a>
   <a href="https://github.com/tysavage163"><img src="https://img.shields.io/badge/GitHub-tysavage163-111827?style=for-the-badge&logo=github" alt="GitHub" /></a>
   <a href="https://wa.me/254798841125"><img src="https://img.shields.io/badge/WhatsApp-Contact-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp" /></a>
   <a href="https://t.me/Savagemystique"><img src="https://img.shields.io/badge/Telegram-Message-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" /></a>
@@ -12,9 +13,15 @@
 
 **I turn ideas into working software.**
 
+[↗ Visit my portfolio — tysavage163.github.io/tysavage163](https://tysavage163.github.io/tysavage163/) · Explore my live products, projects, and developer work.
+
 </div>
 
 ---
+
+## Portfolio
+
+**[Open the live portfolio →](https://tysavage163.github.io/tysavage163/)** — a showcase of my projects, technology stack, and products built under Savage Tech.
 
 ## About me
 
