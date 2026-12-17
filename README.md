@@ -64,7 +64,7 @@ An uptime-monitoring project focused on tracking service availability and helpin
 ### 🎧 Savplay
 A media-focused project exploring audio/video discovery, resolution, and playback workflows.
 
-[Open project](https://web-production-069ace30.up.railway.app/)
+[Open project](https://savplay-production.up.railway.app/)
 
 ### 🧩 Savage API
 An API project built to connect services and expose reusable functionality to applications.
