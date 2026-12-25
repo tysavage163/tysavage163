@@ -25,7 +25,7 @@
 
 ## About me
 
-I'm **Spencer**, also known as **Spencer Official** — a self-taught developer based in **Kenya 🇰🇪**.
+I'm **Spencer** — a self-taught developer based in **Kenya 🇰🇪**.
 
 I enjoy building practical digital products, exploring new technologies, and taking ideas from a rough concept to a working application. My projects span automation, APIs, web applications, music discovery, media tools, and developer infrastructure.
 
@@ -49,9 +49,19 @@ A JavaScript WebSocket library for building WhatsApp multi-device applications. 
 
 [GitHub repository](https://github.com/tysavage163/savage-baileys) · [npm package](https://www.npmjs.com/package/savage-baileys)
 
+### 🆕 Savage Btns
+
+**Savage Btns** is a WhatsApp interaction toolkit for Baileys-compatible projects. It combines native interactive messages, carousel creation, response processing, and an adapter for Meta's official WhatsApp Flows Cloud API.
+
+- Native interactive messages and carousels
+- Incoming interaction response handling
+- WhatsApp Flows Cloud API integration
+- CommonJS and ES module support
+
+[ npm package ](https://www.npmjs.com/package/savage-btns) · [Package documentation](https://www.npmjs.com/package/savage-btns)
+
 ### 🔘 Savage Buttons
 
-<div align="center"><a href="https://github.com/tysavage163/savage-buttons"><img src="https://raw.githubusercontent.com/tysavage163/savage-baileys/main/assets/logo.jpg" width="180" alt="Savage Buttons uses the Savage Baileys brand logo" /></a></div>
 A native-flow interactive message toolkit built specifically for Savage Baileys. It provides **URL, quick-reply, copy, call, and selectable-list buttons**, plus message options for image headers, titles, subtitles, quoted messages, and WhatsApp context information. It supports CommonJS and ES module imports and uses Savage Baileys for message generation, media preparation, and socket relay.
 
 [GitHub repository](https://github.com/tysavage163/savage-buttons) · [npm package](https://www.npmjs.com/package/savage-buttons)
